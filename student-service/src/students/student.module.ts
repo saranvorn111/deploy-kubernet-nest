@@ -1,0 +1,20 @@
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+
+import { Student, StudentSchema } from './schemas/student.schema';
+import { StudentsController } from './student.controller';
+import { StudentsService } from './student.service';
+
+@Module({
+  imports: [
+    MongooseModule.forFeature([
+      {
+        name: Student.name,
+        schema: StudentSchema,
+      },
+    ]),
+  ],
+  controllers: [StudentsController],
+  providers: [StudentsService],
+})
+export class StudentsModule {}
