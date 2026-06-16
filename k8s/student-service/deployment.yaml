@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-service
+  namespace: school-system
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: student-service
+
+  template:
+    metadata:
+      labels:
+        app: student-service
+
+    spec:
+      containers:
+        - name: student-service
+          image: vornsaran/student-service:v1
+
+          ports:
+            - containerPort: 3002
+
+          envFrom:
+            - configMapRef:
+                name: student-config

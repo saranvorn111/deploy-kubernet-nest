@@ -7,9 +7,11 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+
 import { StudentsService } from './student.service';
 import { CreateStudentDto } from './dto/create-student.dto';
+import { Roles } from 'src/auth/roles.decorator';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 
 @Controller('students')
 @UseGuards(JwtAuthGuard)
@@ -17,11 +19,13 @@ export class StudentsController {
   constructor(private readonly studentsService: StudentsService) {}
 
   @Post()
+  @Roles('teacher')
   create(@Body() dto: CreateStudentDto) {
     return this.studentsService.create(dto);
   }
 
   @Get()
+  @Roles('student')
   findAll() {
     return this.studentsService.findAll();
   }

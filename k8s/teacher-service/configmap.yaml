@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: teacher-config
+  namespace: school-system
+
+data:
+  PORT: "3003"
+  NODE_ENV: "production"
+  MONGO_URI: "mongodb://admin:admin123@mongodb:27017/teacherdb?authSource=admin"
