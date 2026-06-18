@@ -10,11 +10,13 @@ import {
 
 import { StudentsService } from './student.service';
 import { CreateStudentDto } from './dto/create-student.dto';
-import { Roles } from 'src/auth/roles.decorator';
+
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/roles.guard';
+import { Roles } from 'src/auth/roles.decorator';
 
 @Controller('students')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class StudentsController {
   constructor(private readonly studentsService: StudentsService) {}
 
@@ -25,22 +27,19 @@ export class StudentsController {
   }
 
   @Get()
-  @Roles('student')
+  @Roles('student', 'teacher')
   findAll() {
     return this.studentsService.findAll();
   }
 
   @Get(':id')
+  @Roles('student', 'teacher', 'admin')
   findById(@Param('id') id: string) {
     return this.studentsService.findById(id);
   }
 
-  //   @Patch(':id')
-  //   update(@Param('id') id: string, @Body() dto: UpdateStudentDto) {
-  //     return this.studentsService.update(id, dto);
-  //   }
-
   @Delete(':id')
+  @Roles('admin')
   delete(@Param('id') id: string) {
     return this.studentsService.delete(id);
   }

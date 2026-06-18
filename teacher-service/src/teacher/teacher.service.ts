@@ -32,18 +32,6 @@ export class TeachersService {
     return teacher;
   }
 
-  //   async update(id: string, dto: UpdateTeacherDto) {
-  //     const teacher = await this.teacherModel.findByIdAndUpdate(id, dto, {
-  //       new: true,
-  //     });
-
-  //     if (!teacher) {
-  //       throw new NotFoundException('Teacher not found');
-  //     }
-
-  //     return teacher;
-  //   }
-
   async delete(id: string) {
     const teacher = await this.teacherModel.findByIdAndDelete(id);
 

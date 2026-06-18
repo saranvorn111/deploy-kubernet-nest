@@ -35,7 +35,7 @@ export class AuthService {
       },
     };
   }
-  async register(createUserDto: any) {
+  async register(createUserDto: Parameters<UsersService['createUser']>[0]) {
     const user = await this.userService.createUser(createUserDto);
     return {
       success: true,

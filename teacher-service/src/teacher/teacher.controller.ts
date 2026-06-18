@@ -7,40 +7,40 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+
 import { TeachersService } from './teacher.service';
 import { CreateTeacherDto } from './dto/create-teacher.dto';
+
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/roles.guard';
 import { Roles } from 'src/auth/roles.decorator';
 
 @Controller('teachers')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class TeachersController {
-  constructor(private readonly teacherService: TeachersService) {}
+  constructor(private readonly teachersService: TeachersService) {}
 
   @Post()
-  @Roles('teacher')
+  @Roles('admin')
   create(@Body() dto: CreateTeacherDto) {
-    return this.teacherService.create(dto);
+    return this.teachersService.create(dto);
   }
 
   @Get()
-  @Roles('teacher')
+  @Roles('teacher', 'admin')
   findAll() {
-    return this.teacherService.findAll();
+    return this.teachersService.findAll();
   }
 
   @Get(':id')
+  @Roles('teacher', 'admin')
   findById(@Param('id') id: string) {
-    return this.teacherService.findById(id);
+    return this.teachersService.findById(id);
   }
 
-  //   @Patch(':id')
-  //   update(@Param('id') id: string, @Body() dto: UpdateStudentDto) {
-  //     return this.studentsService.update(id, dto);
-  //   }
-
   @Delete(':id')
+  @Roles('admin')
   delete(@Param('id') id: string) {
-    return this.teacherService.delete(id);
+    return this.teachersService.delete(id);
   }
 }
