@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: student-config
+  namespace: school-system
+
+data:
+  PORT: "3002"
+  NODE_ENV: "production"
+  MONGO_URI: "mongodb://admin:admin123@mongodb:27017/studentdb?authSource=admin"

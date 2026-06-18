@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: teacher-service
+  namespace: school-system
+
+spec:
+  selector:
+    app: teacher-service
+
+  ports:
+    - port: 3003
+      targetPort: 3003
