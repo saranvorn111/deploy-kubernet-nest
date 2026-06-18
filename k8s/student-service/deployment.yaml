@@ -19,8 +19,8 @@ spec:
     spec:
       containers:
         - name: student-service
-          image: vornsaran/student-service:v1
-
+          image: student-service
+          imagePullPolicy: Never
           ports:
             - containerPort: 3002
 

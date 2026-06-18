@@ -19,7 +19,8 @@ spec:
     spec:
       containers:
         - name: teacher-service
-          image: vornsaran/teacher-service:v1
+          image: teacher-service
+          imagePullPolicy: Never
 
           ports:
             - containerPort: 3003

@@ -19,9 +19,11 @@ spec:
 
     spec:
       containers:
-        - name: auth-api
+        - name: auth-service
 
-          image: vornsaran/auth-api:v1
+          image: auth-service
+
+          imagePullPolicy: Never
 
           ports:
             - containerPort: 3001
