@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: api-gateway
+          image: api-gateway:v1
           imagePullPolicy: Never
           ports:
             - containerPort: 3000

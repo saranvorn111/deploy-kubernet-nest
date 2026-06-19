@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: teacher-service
-          image: teacher-service
+          image: teacher-service:v1
           imagePullPolicy: Never
 
           ports:
